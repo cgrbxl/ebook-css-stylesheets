@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Ulysses app files
+*.ulstyle
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# Build/output directories
+build/
+dist/
+output/
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Test files
+test-output/
+*.epub
+*.mobi
+*.azw3
+
+# Backup files
+*.bak
+*.backup
