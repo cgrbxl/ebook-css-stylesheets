@@ -527,3 +527,11 @@ img.cover {
   -webkit-region-break-before: always;
   -epub-region-break-before: page;
 }
+
+/* Force page break before any element with these classes */
+.new-page {
+  page-break-before: always;
+  break-before: page;
+  -webkit-region-break-before: always;
+  -epub-region-break-before: page;
+}
