@@ -1,11 +1,10 @@
 @charset "UTF-8";
 
 /*
-	History Book CSS - Kindle Optimized
-	Based on Soma blueprint by Jiminy Panoz
-	Customized for history book with front matter structure:
-	Title → Dedication → Table of Contents → Preface → Part I → Chapter 1...
-	Each section starts on a new page for proper Kindle formatting.
+	History Book CSS - Ulysses Sheet-Based Page Breaks
+	Each new sheet in Ulysses automatically starts a new page
+	Perfect for: Title → Dedication → TOC → Preface → Parts → Chapters
+	Just create separate sheets in Ulysses for each section!
 */
 
 @namespace h "http://www.w3.org/1999/xhtml/";
@@ -66,146 +65,47 @@ figure, figcaption {
   text-align: left;
 }
 
-/* ========== FRONT MATTER STYLING ========== */
+/* ========== ULYSSES SHEET-BASED PAGE BREAKS ========== */
 
-/* Title Page */
-.title-page {
-  page-break-before: always;
-  break-before: page;
-  -webkit-region-break-before: always;
-  -epub-region-break-before: page;
-  text-align: center;
-  padding-top: 30vh;
-}
-
-.title-page h1 {
-  font-size: 2.5em;
-  line-height: 1.1;
-  margin: 0 0 0.5em 0;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-.title-page .subtitle {
-  font-size: 1.2em;
-  font-style: italic;
-  margin: 0 0 2em 0;
-}
-
-.title-page .author {
-  font-size: 1.1em;
-  font-weight: bold;
-  margin-top: 2em;
-}
-
-/* Dedication Page */
-.dedication {
-  page-break-before: always;
-  break-before: page;
-  -webkit-region-break-before: always;
-  -epub-region-break-before: page;
-  text-align: center;
-  padding-top: 40vh;
-}
-
-.dedication p {
-  font-style: italic;
-  font-size: 1.1em;
-  text-indent: 0;
-  margin: 0;
-}
-
-/* Table of Contents */
-.table-of-contents {
+/* Force page break at the start of each new sheet/section */
+section {
   page-break-before: always;
   break-before: page;
   -webkit-region-break-before: always;
   -epub-region-break-before: page;
 }
 
-.table-of-contents h1 {
-  font-size: 1.8em;
-  text-align: center;
-  margin-bottom: 2em;
-  font-weight: bold;
-  text-transform: uppercase;
+/* Exception: Don't break before the very first section */
+section:first-child {
+  page-break-before: auto;
+  break-before: auto;
+  -webkit-region-break-before: auto;
+  -epub-region-break-before: auto;
 }
 
-.table-of-contents ul {
-  list-style: none;
-  padding-left: 0;
-}
-
-.table-of-contents li {
-  margin-bottom: 0.8em;
-  text-indent: 0;
-}
-
-.table-of-contents .part-entry {
-  font-weight: bold;
-  margin-top: 1.5em;
-  margin-bottom: 0.5em;
-}
-
-.table-of-contents .chapter-entry {
-  padding-left: 1.5em;
-}
-
-/* Preface */
-.preface {
+/* Alternative: Force page break for any H1 that starts a new sheet */
+h1 {
   page-break-before: always;
   break-before: page;
   -webkit-region-break-before: always;
   -epub-region-break-before: page;
 }
 
-.preface h1 {
-  font-size: 1.6em;
-  text-align: center;
-  margin-bottom: 2em;
-  font-weight: bold;
-  text-transform: uppercase;
+/* Exception: Don't break before the very first H1 */
+h1:first-child,
+body > h1:first-child {
+  page-break-before: auto;
+  break-before: auto;
+  -webkit-region-break-before: auto;
+  -epub-region-break-before: auto;
 }
 
-/* ========== MAIN CONTENT STYLING ========== */
+/* ========== FRONT MATTER & CHAPTER STYLING ========== */
 
-/* Part Dividers (Part I, Part II, etc.) */
-.part-divider {
-  page-break-before: always;
-  break-before: page;
-  -webkit-region-break-before: always;
-  -epub-region-break-before: page;
-  text-align: center;
-  padding-top: 35vh;
-}
+/* ========== FRONT MATTER & CHAPTER STYLING ========== */
 
-.part-divider h1 {
-  font-size: 2.2em;
-  line-height: 1.2;
-  margin: 0;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-}
-
-.part-divider .part-title {
-  font-size: 1.4em;
-  font-style: italic;
-  margin-top: 1em;
-  font-weight: normal;
-}
-
-/* Chapter Titles */
-.chapter {
-  page-break-before: always;
-  break-before: page;
-  -webkit-region-break-before: always;
-  -epub-region-break-before: page;
-}
-
-.chapter h1,
-.chapter-title {
+/* Title Page Styling - First sheet with title */
+h1 {
   font-size: 1.5em;
   line-height: 1.2;
   margin-top: 0;
@@ -216,13 +116,35 @@ figure, figcaption {
   letter-spacing: 0.05em;
 }
 
-/* Regular Headings within Chapters */
+/* Make the very first H1 (title page) larger and centered */
+body > section:first-child h1:first-child,
+body > h1:first-child {
+  font-size: 2.5em;
+  line-height: 1.1;
+  margin: 0;
+  padding-top: 30vh;
+  text-align: center;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Dedication styling - usually second sheet */
+h1 + p em,
+section:nth-child(2) p {
+  text-align: center;
+  font-style: italic;
+  font-size: 1.1em;
+}
+
+/* Regular headings within chapters */
 h2 {
   font-size: 1.25em;
   line-height: 1.2;
   margin-top: 2em;
   margin-bottom: 1em;
   font-weight: bold;
+  text-align: left;
 }
 
 h3 {
@@ -232,6 +154,7 @@ h3 {
   margin-bottom: 0.8em;
   font-style: italic;
   font-weight: bold;
+  text-align: left;
 }
 
 h4 {
@@ -240,6 +163,7 @@ h4 {
   margin-top: 1.5em;
   margin-bottom: 0.5em;
   font-weight: bold;
+  text-align: left;
 }
 
 /* Body Text */
@@ -252,14 +176,8 @@ p {
 }
 
 /* Remove text indent after headings, figures, and special elements */
-.title-page p,
-.dedication p,
-.preface h1+p,
-.chapter h1+p,
-.chapter-title+p, 
-h2+p, h3+p, h4+p,
-blockquote>p, blockquote+p, 
-ul+p, ol+p, 
+h1+p, h2+p, h3+p, h4+p,
+blockquote+p, ul+p, ol+p, 
 figure+p,
 li > p {
   text-indent: 0;
@@ -406,59 +324,26 @@ img.cover {
     display: none;
   }
   
-  /* Simplify front matter for Kindle */
-  .title-page {
+  /* Reduce vertical padding for Kindle */
+  body > section:first-child h1:first-child,
+  body > h1:first-child {
     padding-top: 20vh;
-  }
-  
-  .dedication {
-    padding-top: 25vh;
-  }
-  
-  .part-divider {
-    padding-top: 25vh;
   }
 }
 
 @media amzn-mobi {
-  /* Title page */
-  .title-page h1 {
+  /* Simplify title page for MOBI */
+  body > section:first-child h1:first-child,
+  body > h1:first-child {
     font-size: xx-large;
-    margin: 0 0 1em 0;
+    padding-top: 0;
+    margin-top: 3em;
   }
   
-  .title-page .subtitle {
+  /* Standard headings for MOBI */
+  h1 {
     font-size: x-large;
-    margin: 0 0 2em 0;
-  }
-  
-  .title-page .author {
-    font-size: large;
-  }
-  
-  /* Front matter */
-  .table-of-contents h1,
-  .preface h1 {
-    font-size: x-large;
-    margin: 0 0 2em 0;
-  }
-  
-  /* Part dividers */
-  .part-divider h1 {
-    font-size: xx-large;
-    margin: 0;
-  }
-  
-  .part-divider .part-title {
-    font-size: x-large;
-    margin-top: 1em;
-  }
-  
-  /* Chapters */
-  .chapter h1,
-  .chapter-title {
-    font-size: x-large;
-    margin: 0 0 2em 0;
+    margin: 2em 0;
   }
 
   h2 {
@@ -510,12 +395,6 @@ img.cover {
   
   aside {
     font-size: medium;
-    margin-top: 3em;
-  }
-  
-  /* Simplify positioning for MOBI */
-  .title-page, .dedication, .part-divider {
-    padding-top: 0;
     margin-top: 3em;
   }
 }
